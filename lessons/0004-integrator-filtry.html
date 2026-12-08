@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrátor, derivátor a aktivní filtry</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0003-soucet-rozdil.html">← předchozí</a> · <a href="../index.html">Menu</a> · <a href="../reference/vzorce-oz.html">Tahák</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · lekce 4 · kmitočet</div>
+<h1>Integrátor, derivátor a aktivní filtry</h1>
+<p class="lede">Asi 12 minut. Jakmile do zpětné vazby dáš kondenzátor, přestane být zesílení konstanta a začne záviset na frekvenci. Odtud jsou všechny filtry v monitoru.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> spočítat mezní frekvenci aktivního filtru, určit strmost poklesu a říct, který filtr v EKG řetězci co odstraňuje.</p>
+
+<h2>1. Náhrada odporu kondenzátorem</h2>
+<p>Zlatá pravidla platí dál, jen místo R dosadíš impedanci <span class="f">Z<sub>C</sub> = 1/(jωC)</span>, kde <span class="f">ω = 2πf</span>. Čím vyšší frekvence, tím menší impedance kondenzátoru.</p>
+<table>
+<tr><th>Kde je C</th><th>Vznikne</th><th>Chování</th></tr>
+<tr><td>ve zpětné vazbě místo R<sub>2</sub></td><td>integrátor</td><td>vysoké f potlačí (dolní propust)</td></tr>
+<tr><td>na vstupu místo R<sub>1</sub></td><td>derivátor</td><td>vysoké f zesílí (horní propust)</td></tr>
+<tr><td>paralelně k R<sub>2</sub></td><td>aktivní dolní propust</td><td>do f<sub>m</sub> zesiluje, pak klesá</td></tr>
+<tr><td>sériově před R<sub>1</sub></td><td>aktivní horní propust</td><td>odstraní stejnosměrnou složku</td></tr>
+</table>
+
+<h2>2. Integrátor</h2>
+<div class="schema" data-schema="integrator"></div>
+<div class="formula">u<sub>out</sub>(t) = −(1/RC)·∫ u<sub>in</sub> dt &nbsp;·&nbsp; pro konstantní vstup: u<sub>out</sub> = −u<sub>in</sub>·t/(RC)</div>
+<p>Konstantní vstup dá na výstupu <b>rampu</b>, obdélník dá trojúhelník. Používá se v generátorech průběhů a v integračních A/D převodnících.</p>
+<div class="box trap"><b>Pozor.</b> Ke kondenzátoru se dává paralelní odpor (např. 10·R). Bez něj i vstupní offset několika mV nabije C a výstup <b>ujede do saturace</b>. S ním je z integrátoru ve skutečnosti dolní propust s f<sub>m</sub> = 1/(2πR<sub>par</sub>C).</div>
+
+<h2>3. Derivátor</h2>
+<div class="schema" data-schema="derivator"></div>
+<div class="formula">u<sub>out</sub>(t) = −RC · du<sub>in</sub>/dt</div>
+<p>Zvýrazní strmé hrany — proto se používá v detektoru QRS v <a href="0007-komparator-kardiotachometr.html">kardiotachometru</a>. Jenže zesílení roste s frekvencí, takže zesiluje i šum; proto se vždy doplní malým odporem v sérii s C, který zesílení nahoře zastropuje.</p>
+
+<h2>4. Aktivní dolní propust 1. řádu</h2>
+<div class="schema" data-schema="dolnipropust"></div>
+<div class="formula">A<sub>0</sub> = −R<sub>2</sub>/R<sub>1</sub> &nbsp;·&nbsp; f<sub>m</sub> = 1/(2π·R<sub>2</sub>·C) &nbsp;·&nbsp; pokles 20 dB/dek (6 dB/okt)</div>
+<p>Na mezní frekvenci klesne zesílení o <b>3 dB</b> (na 0,707 násobek) a fáze se posune o 45°. Druhý řád (dva RC členy, Sallen–Key) klesá 40 dB/dek.</p>
+<div class="box"><b>Vzorový výpočet ze sešitu.</b> C = 100 nF, požadovaná f = 0,5 Hz.<br>
+R = 1/(2πfC) = 1/(2π · 0,5 · 100·10<sup>−9</sup>) = <b>3,183 MΩ</b>. Pro jakost Q = 10 vychází Q·R = 31,83 MΩ — a to už je nepoužitelně velký odpor, proto se u nízkých frekvencí volí větší C nebo se filtr řeší číslicově.</div>
+
+<h2>5. Filtry v EKG řetězci</h2>
+<table>
+<tr><th>Filtr</th><th>Typická hodnota</th><th>Co odstraní</th></tr>
+<tr><td>horní propust</td><td>0,05 Hz (diagnostika), 0,5 Hz (monitor)</td><td>stejnosměrné napětí elektrod, kolísání izolinie při dýchání</td></tr>
+<tr><td>dolní propust</td><td>150 Hz (diagnostika), 40 Hz (monitor)</td><td>svalové artefakty (EMG), vysokofrekvenční šum</td></tr>
+<tr><td>pásmová zádrž (notch)</td><td>50 Hz (v USA 60 Hz)</td><td>brum ze sítě, který neodfiltroval CMRR</td></tr>
+<tr><td>anti-aliasing</td><td>pod polovinou vzorkovací f</td><td>složky, které by se po vzorkování zrcadlily dolů</td></tr>
+</table>
+<p>Jakost pásmové zádrže: <span class="f">Q = f<sub>0</sub>/B</span>, kde B je šířka pásma. Pro 50 Hz a Q = 10 je B = 5 Hz.</p>
+
+<h2>Procvič</h2>
+<div id="d1"></div>
+<h2>Teoretické otázky</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> Texas Instruments, <a href="https://www.ti.com/lit/pdf/sbaa160">Analog Front-End Design for ECG Systems Using Delta-Sigma ADCs (SBAA160)</a> — pásma a filtry reálného EKG kanálu.</p>
+<p><b>Další:</b> <a href="0005-pristrojovy-zesilovac.html">Přístrojový zesilovač a CMRR</a></p>
+<p class="side">Nejasná fáze nebo strmost? Napiš mi a nakreslím ti Bodeho charakteristiku krok za krokem.</p>
+</footer>
+</main>
+<script src="../assets/schemas.js?v=1"></script>
+<script src="../assets/drill.js?v=1"></script>
+<script src="../assets/oz.js?v=1"></script>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Drill.mount("d1",OZ.mix([OZ.fmez,OZ.integrator]));Quiz.mount("q",OTAZKY.filtry);</script>
+</body>
+</html>

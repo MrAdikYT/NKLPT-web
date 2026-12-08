@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Řetězec EKG od elektrody k převodníku</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+.chain{display:grid;gap:8px;margin:18px 0}
+.chain div{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px}
+.chain b.n{font-family:var(--mono);color:var(--accent);font-size:1.1rem}
+.chain span{display:block;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0005-pristrojovy-zesilovac.html">← předchozí</a> · <a href="../index.html">Menu</a> · <a href="../reference/vzorce-oz.html">Tahák</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · lekce 6 · zdravotnická technika</div>
+<h1>Řetězec EKG od elektrody k převodníku</h1>
+<p class="lede">Asi 12 minut. Teď složíš všechna zapojení do jednoho přístroje a uvidíš, proč jsou v tom pořadí, v jakém jsou.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> nakreslit blokové schéma EKG kanálu, říct u každého bloku jeho vzorec a spočítat celkové zesílení řetězce.</p>
+
+<h2>1. Co vlastně měříš</h2>
+<table>
+<tr><th>Veličina</th><th>Hodnota</th><th>Důsledek pro obvod</th></tr>
+<tr><td>signál EKG</td><td>0,5–5 mV</td><td>zesílení asi 1000× na rozsah A/D</td></tr>
+<tr><td>pásmo</td><td>0,05–150 Hz</td><td>pomalé obvody, zato nízkošumové</td></tr>
+<tr><td>půlčlánkové napětí elektrod</td><td>až ±300 mV ss</td><td>musí se oddělit horní propustí</td></tr>
+<tr><td>souhlasné rušení 50 Hz</td><td>desítky až stovky mV</td><td>vysoký CMRR, DRL, stínění</td></tr>
+<tr><td>impedance elektrody</td><td>jednotky až desítky kΩ</td><td>vstupní odpor zesilovače ≫ to</td></tr>
+<tr><td>výboj defibrilátoru</td><td>jednotky kV</td><td>ochrana vstupu</td></tr>
+</table>
+
+<h2>2. Blokové schéma</h2>
+<div class="chain">
+<div><b class="n">1</b><div><b>Ochrana vstupu</b><span>sériové odpory (desítky kΩ), antiparalelní diody nebo jiskřiště, neonky. Omezí proud při výboji defibrilátoru; norma <span class="f">IEC 60601</span> předepisuje, že přístroj výboj přežije a do 5 s je zase funkční.</span></div></div>
+<div><b class="n">2</b><div><b>Přístrojový zesilovač</b><span>zesílení asi 10× (ne víc!), CMRR ≥ 100 dB. Víc zesílit nejde, protože ss. offset elektrod by zesilovač nasytil.</span></div></div>
+<div><b class="n">3</b><div><b>Obvod pravé nohy (DRL)</b><span>souhlasné napětí v protifázi zpět do pacienta přes ochranný odpor. Zvedá efektivní CMRR.</span></div></div>
+<div><b class="n">4</b><div><b>Horní propust 0,05 Hz</b><span>odstraní ss. napětí elektrod a kolísání izolinie při dýchání. Teprve pak se smí zesilovat naplno.</span></div></div>
+<div><b class="n">5</b><div><b>Hlavní zesilovač</b><span>neinvertující nebo invertující stupeň, zesílení asi 100×. Celkem tedy 10 × 100 = 1000×.</span></div></div>
+<div><b class="n">6</b><div><b>Dolní propust 150 Hz + notch 50 Hz</b><span>EMG artefakty a síťový brum. Zároveň slouží jako anti-aliasing před převodníkem.</span></div></div>
+<div><b class="n">7</b><div><b>Galvanické oddělení</b><span>optočlen nebo transformátor. Pacientská část typu CF: svodový proud v řádu µA. Oddělené napájení má vlastní zem.</span></div></div>
+<div><b class="n">8</b><div><b>A/D převodník a zpracování</b><span>typicky 12–24 bitů, vzorkování 500–1000 Hz. Dál už je to software: detekce QRS, tepová frekvence, alarmy.</span></div></div>
+</div>
+
+<h2>3. Celkové zesílení</h2>
+<div class="formula">A<sub>celk</sub> = A<sub>1</sub> · A<sub>2</sub> · A<sub>3</sub> … &nbsp;·&nbsp; v decibelech: A<sub>celk</sub>[dB] = A<sub>1</sub>[dB] + A<sub>2</sub>[dB] + …</div>
+<div class="box"><b>Příklad.</b> In-amp 10×, filtr se zesílením 10×, koncový stupeň 10× ⟹ A = 1000 (60 dB). Signál 1,5 mV dá na výstupu 1,5 V, což je právě rozsah převodníku.</div>
+<div class="box trap"><b>Proč se nezesílí všechno hned.</b> Pásmo zesilovače je dané GBW: při A = 1000 a GBW 1 MHz máš pásmo 1 kHz (ještě dobré), ale ss. offset elektrod 300 mV × 1000 = 300 V — to je mimo napájení. Nejdřív se tedy odfiltruje stejnosměrná složka, teprve pak zesílí.</div>
+
+<h2>4. Příbuzné přístroje z osnovy</h2>
+<table>
+<tr><th>Přístroj</th><th>Senzor</th><th>Analogová část</th></tr>
+<tr><td>kardiotachometr</td><td>elektrody EKG</td><td>in-amp → pásmová propust ~17 Hz → derivátor → <a href="0007-komparator-kardiotachometr.html">Schmitt</a> → čítač</td></tr>
+<tr><td>fotopletysmoskop</td><td>LED + fotodioda</td><td>transimpedanční zesilovač → HP 0,5 Hz → zesílení → A/D</td></tr>
+<tr><td>elektromanometr</td><td>tenzometrický můstek</td><td>buzení můstku → in-amp → DP → A/D</td></tr>
+<tr><td>biotermometr</td><td>Pt100, termistor</td><td>proudový zdroj → in-amp → linearizace</td></tr>
+<tr><td>respirotachometr</td><td>diferenční tlak na cloně</td><td>in-amp → integrace průtoku na objem</td></tr>
+</table>
+<p>Senzorové vzorce z cvičení najdeš v <a href="../reference/sesit.html">přepisu sešitu</a> (Pt100: <span class="f">R<sub>x</sub> = R<sub>0</sub>(1 + A·T + B·T²)</span>, A = 3,9083·10<sup>−3</sup>, B = −5,775·10<sup>−7</sup>).</p>
+
+<h2>Procvič</h2>
+<div id="d1"></div>
+<h2>Teoretické otázky</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> Analog Devices, <a href="https://www.analog.com/en/resources/technical-articles/mitigation-strategies-for-ecg-design-challenges.html">Mitigation Strategies for ECG Design Challenges</a> — ochrana, svodové proudy, souhlasné rušení.</p>
+<p><b>Další:</b> <a href="0007-komparator-kardiotachometr.html">Komparátor, Schmitt a kardiotachometr</a></p>
+<p class="side">Zeptej se mě na kterýkoli blok — rozkreslím ho do úrovně součástek.</p>
+</footer>
+</main>
+<script src="../assets/schemas.js?v=1"></script>
+<script src="../assets/drill.js?v=1"></script>
+<script src="../assets/oz.js?v=1"></script>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Drill.mount("d1",OZ.mix([OZ.retezec,OZ.decibel]));Quiz.mount("q",OTAZKY.ekg);</script>
+</body>
+</html>

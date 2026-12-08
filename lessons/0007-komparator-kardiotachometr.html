@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komparátor, Schmitt a kardiotachometr</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0006-ekg-retezec.html">← předchozí</a> · <a href="../index.html">Menu</a> · <a href="../reference/vzorce-oz.html">Tahák</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · lekce 7 · nelineární zapojení</div>
+<h1>Komparátor, Schmitt a kardiotachometr</h1>
+<p class="lede">Asi 10 minut. Zapojení bez záporné zpětné vazby: tady OZ nezesiluje, ale rozhoduje. Plus transimpedanční zesilovač pro fotopletysmograf.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> spočítat prahy Schmittova klopného obvodu a vysvětlit, proč bez hystereze kardiotachometr napočítá falešné tepy.</p>
+
+<h2>1. Komparátor</h2>
+<p>OZ bez zpětné vazby. Protože A<sub>OL</sub> → ∞, i mikrovolt rozdílu překlopí výstup do saturace:</p>
+<div class="formula">u<sub>in</sub> &gt; u<sub>ref</sub> ⟹ u<sub>out</sub> = +U<sub>sat</sub> &nbsp;·&nbsp; u<sub>in</sub> &lt; u<sub>ref</sub> ⟹ u<sub>out</sub> = −U<sub>sat</sub></div>
+<div class="box trap"><b>Problém.</b> Pokud se vstup pohybuje kolem prahu a je v něm šum, výstup <b>kmitá</b> sem a tam. U detekce QRS by jeden tep znamenal pět impulzů a tachometr by ukázal 350 tepů/min.</div>
+
+<h2>2. Schmittův klopný obvod (komparátor s hysterezí)</h2>
+<div class="schema" data-schema="komparator"></div>
+<div class="formula">U<sub>p</sub> = ± U<sub>sat</sub> · R<sub>1</sub>/(R<sub>1</sub> + R<sub>2</sub>) &nbsp;·&nbsp; šířka hystereze = 2·U<sub>p</sub></div>
+<p>Zpětná vazba jde na <b>neinvertující</b> vstup — tedy kladná. Po překlopení se práh posune na opačnou stranu, takže zpátky to překlopí až výrazně nižší napětí. Šum v mezeře mezi prahy nic nezmůže.</p>
+<div class="box"><b>Příklad.</b> R<sub>1</sub> = 10 kΩ, R<sub>2</sub> = 100 kΩ, U<sub>sat</sub> = ±12 V.<br>
+U<sub>p</sub> = ±12 · 10/(10 + 100) = <b>±1,09 V</b>, hystereze 2,18 V.</div>
+
+<h2>3. Kardiotachometr</h2>
+<p>Řetězec z osnovy předmětu (přednáška 5):</p>
+<div class="formula">elektrody → in-amp → pásmová propust ~17 Hz (zvýrazní QRS) → derivátor / usměrnění → <b>Schmitt</b> → monostabilní KO → čítač impulzů</div>
+<ul>
+<li>Pásmová propust kolem 17 Hz potlačí vlnu T a P, protože největší energie QRS je právě tam.</li>
+<li>Monostabilní klopný obvod zavede <b>mrtvou dobu</b> asi 200 ms, takže se jeden komplex nepočítá dvakrát.</li>
+<li>Tepová frekvence se počítá buď z počtu impulzů za čas, nebo z periody: <span class="f">BPM = 60/T</span>.</li>
+</ul>
+<div class="box"><b>Převod, který chtějí u zkoušky.</b> 60 tepů/min = 1 Hz, 120 tepů/min = 2 Hz, T = 500 ms. Proto musí pásmo EKG sahat hluboko pod 1 Hz — jinak by se pomalé složky komplexu zkreslily.</div>
+
+<h2>4. Transimpedanční zesilovač (fotopletysmoskop)</h2>
+<p>Fotodioda dává <b>proud</b> úměrný osvětlení (jednotky nA až µA). Převod na napětí se dělá invertujícím zapojením, kde je místo R<sub>1</sub> přímo dioda:</p>
+<div class="formula">u<sub>out</sub> = −I<sub>D</sub> · R<sub>f</sub></div>
+<p>Dioda pracuje do virtuální země, tedy při nulovém napětí na sobě — proto je převod lineární a rychlý. R<sub>f</sub> bývá 100 kΩ až 10 MΩ; paralelní kondenzátor jednotek pF stabilizuje obvod a omezí šum.</p>
+<div class="box rule"><b>Signál PPG</b> má velkou stejnosměrnou složku (tkáň, kost) a malou pulzní složku (tep, jednotky procent). Proto za transimpedančním zesilovačem následuje horní propust ~0,5 Hz a teprve pak velké zesílení.</div>
+
+<h2>Procvič</h2>
+<div id="d1"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> Texas Instruments, <a href="https://www.ti.com/lit/pdf/sboa092">Handbook of Operational Amplifier Applications</a>, kapitoly o komparátorech a převodnících proud–napětí.</p>
+<p><b>Další:</b> <a href="0008-trenink.html">Trénink: všechny výpočty dohromady</a></p>
+<p class="side">Chceš k tomu časový průběh (vstup vs. výstup Schmittu)? Řekni si, dokreslím.</p>
+</footer>
+</main>
+<script src="../assets/schemas.js?v=1"></script>
+<script src="../assets/drill.js?v=1"></script>
+<script src="../assets/oz.js?v=1"></script>
+<script>Drill.mount("d1",OZ.mix([OZ.schmitt,OZ.tep]));</script>
+</body>
+</html>

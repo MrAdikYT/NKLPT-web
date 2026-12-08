@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sešit: fotky a přepis</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+figure img{width:100%;height:auto;border-radius:8px;cursor:zoom-in;background:#fff}
+figure figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+.prepis{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:10px 0}
+.nejiste{color:var(--warn)}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">Menu</a> · <a href="vzorce-oz.html">Tahák</a> · <a href="slovnik.html">Slovník</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · sešit ze cvičení</div>
+<h1>Fotky sešitu a přepis</h1>
+<p class="lede">Originální stránky plus přepis vzorců do čitelné podoby. Co bylo na fotce nejednoznačné, je <span class="nejiste">označené žlutě</span> — tam si to ověř v sešitě.</p>
+</header>
+
+<div class="box trap"><b>Jak to používat.</b> Přepis je pracovní, ne autoritativní. Vzorce, které jsou pro zkoušku klíčové, jsou ověřené a najdeš je v <a href="vzorce-oz.html">taháku</a>; zbytek slouží k tomu, abys fotku nemusel luštit.</div>
+
+<h2>1. Operační zesilovače (hlavní stránka)</h2>
+<figure><a href="../sesit/05-oz-zapojeni.jpg"><img src="../sesit/05-oz-zapojeni.jpg" alt="Stránka sešitu se zapojeními OZ"></a>
+<figcaption>Zapojení OZ, komparátor, Pt100 můstek, teplotní napětí přechodu.</figcaption></figure>
+<div class="prepis">
+<p><b>Přepis:</b></p>
+<ul>
+<li><span class="f">U<sub>T</sub> = kT/q = 25 mV</span> — teplotní napětí PN přechodu.</li>
+<li>Invertující: <span class="f">u<sub>out</sub> = −(R<sub>2</sub>/R<sub>1</sub>)·u<sub>in</sub></span>, u příkladu poměr <span class="f">R<sub>2</sub> : R<sub>1</sub> = 1000 : 1</span> (tedy 1 MΩ a 1 kΩ, zesílení −1000).</li>
+<li>Neinvertující: <span class="f">u<sub>out</sub> = (1 + R<sub>2</sub>/R<sub>1</sub>)·u<sub>in</sub></span>.</li>
+<li>Komparátor s přechodovou charakteristikou (schodovitý průběh vpravo dole) a zapojení se zpětnou vazbou na + vstup.</li>
+<li><span class="nejiste">Dílčí výpočty s napětími 5,1 V / 9,1 V a odpory 150 Ω, 180 Ω jsou čitelné jen částečně</span> — vypadá to na návrh odporu k Zenerově diodě (<span class="f">R = (U<sub>vst</sub> − U<sub>Z</sub>)/I</span>) a kontrolu ztrátového výkonu <span class="f">P = U·I</span>.</li>
+</ul>
+</div>
+
+<h2>2. Přístrojový zesilovač a CMRR</h2>
+<figure><a href="../sesit/06-pristrojovy-zesilovac-cmrr.jpg"><img src="../sesit/06-pristrojovy-zesilovac-cmrr.jpg" alt="Stránka sešitu s přístrojovým zesilovačem"></a>
+<figcaption>Přístrojový zesilovač se třemi OZ, výpočet CMRR, Wheatstoneův můstek, řetězec s multiplexerem a A/D (18. 11.).</figcaption></figure>
+<div class="prepis">
+<p><b>Přepis:</b></p>
+<ul>
+<li>Výstup rozdílového stupně: <span class="f">u<sub>0</sub> = (R<sub>4</sub>/R<sub>3</sub>)·(u<sub>2</sub> − u<sub>1</sub>)</span>, u vstupního stupně <span class="f">u<sub>0</sub> = (1 + 2R/R<sub>G</sub>)·(u<sub>2</sub> − u<sub>1</sub>)</span>.</li>
+<li><b>Příklad na CMRR:</b> <span class="f">CMRR = 100 dB = 10<sup>5</sup></span>, <span class="f">a<sub>u</sub> = 1000</span>, souhlasné napětí <span class="f">u<sub>zem</sub> = 0,5 V</span><br>
+<span class="f">U<sub>B</sub> = u<sub>zem</sub>·a<sub>u</sub>/CMRR = (0,5·1000)/10<sup>5</sup> = 5·10<sup>−3</sup> V</span>.</li>
+<li>Wheatstoneův můstek: <span class="f">u<sub>v</sub> = u<sub>n</sub>·(R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) − R<sub>4</sub>/(R<sub>3</sub>+R<sub>4</sub>))</span>, se čtyřmi tenzometry R<sub>1</sub>–R<sub>4</sub> na pružném členu.</li>
+<li>Řetězec: senzory → zesilovače → multiplexer → A/D (jeden převodník pro více kanálů).</li>
+<li><span class="nejiste">Citlivost tenzometrického snímače zapsaná jako „µV/V" a převod na mV je čitelná jen zčásti</span> — princip: citlivost se udává v mV na volt napájení můstku při plném rozsahu.</li>
+</ul>
+</div>
+
+<h2>3. Filtry, jakost a senzory teploty</h2>
+<figure><a href="../sesit/07-filtry-senzory.jpg"><img src="../sesit/07-filtry-senzory.jpg" alt="Stránka sešitu s filtry a senzory"></a>
+<figcaption>Výpočet R pro danou mezní frekvenci, jakost, tepová frekvence, termistor, PN dioda, piezo, bimetal.</figcaption></figure>
+<div class="prepis">
+<p><b>Přepis:</b></p>
+<ul>
+<li><span class="f">C = 100 nF</span>, <span class="f">R = 1/(2πfC)</span> → pro f = 0,5 Hz vychází <span class="f">R ≈ 3,183 MΩ</span>; pro <span class="f">Q = 10</span> pak <span class="f">Q·R ≈ 31,8 MΩ</span>.</li>
+<li><span class="f">Q = f<sub>0</sub>/B</span> — jakost jako poměr střední frekvence a šířky pásma.</li>
+<li><span class="f">60 tepů/min = 1 Hz</span> (poznámka u pásmové propusti).</li>
+<li>Termistor: odpor klesá s teplotou, <span class="f">R = R<sub>0</sub>·e<sup>B(1/T − 1/T<sub>0</sub>)</sup></span>, charakteristika nakreslená jako klesající exponenciála.</li>
+<li>PN dioda jako teploměr: úbytek na přechodu klesá asi 2 mV/°C, závislost I–U exponenciální.</li>
+<li>Piezoelektrický senzor (náboj ~ síla), bimetal (prodloužení ~ teplota), <span class="f">T<sub>K</sub> = T<sub>0</sub> + ΔT</span>.</li>
+<li><span class="nejiste">Číselné dopočty vpravo dole (logaritmy poměrů I₂/I₁) jsou částečně přeškrtané</span> — jde o výpočet konstanty B termistoru ze dvou měření: <span class="f">B = ln(R<sub>1</sub>/R<sub>2</sub>)/(1/T<sub>1</sub> − 1/T<sub>2</sub>)</span>.</li>
+</ul>
+</div>
+
+<h2>4. Pt100</h2>
+<figure><a href="../sesit/08-pt100.jpg"><img src="../sesit/08-pt100.jpg" alt="Stránka sešitu s výpočtem Pt100"></a>
+<figcaption>Odporový teploměr Pt100 a dopočet odporu při 120 °C.</figcaption></figure>
+<div class="prepis">
+<p><b>Přepis:</b> Pt100: při 0 °C má 100 Ω, strmost <span class="f">0,385 Ω/°C</span> (tj. 3,85 Ω na 10 °C).<br>
+Konstanty: <span class="f">A = 3,9083·10<sup>−3</sup> °C<sup>−1</sup></span>, <span class="f">B = −5,775·10<sup>−7</sup> °C<sup>−2</sup></span>.<br>
+<span class="f">R<sub>x</sub> = R<sub>0</sub>·(1 + A·T + B·T²)</span>, pro T = 120 °C: <span class="f">R<sub>x</sub> = 100·(1 + 3,9083·10<sup>−3</sup>·120 − 5,775·10<sup>−7</sup>·120²) = 146,07 Ω</span>.<br>
+<span class="nejiste">V sešitě je výsledek 146,74 Ω</span> — rozdíl vychází z toho, jestli se započítá kvadratický člen B·T² (ten ubere 0,83 Ω). S lineárním vzorcem <span class="f">R = 100 + 0,385·120 = 146,2 Ω</span>. Ověř si, kterou variantu chce cvičící.</div>
+
+<h2>5. Konstrukce: vedení, ohřev, indukčnost</h2>
+<figure><a href="../sesit/01-konstrukce.jpg"><img src="../sesit/01-konstrukce.jpg" alt="Stránka sešitu Konstrukce"></a>
+<figcaption>Proudová hustota, oteplení vodiče, pevnost, indukčnost antény, jakost.</figcaption></figure>
+<div class="prepis">
+<ul>
+<li>Proudová hustota <span class="f">J = I/S [A/m²]</span>.</li>
+<li>Teplo <span class="f">Q = P·t = U·I·t = R·I²·t [J]</span>, oteplení <span class="f">ΔT = Q/(m·c)</span> (c = měrné teplo).</li>
+<li>Odpor s teplotou: <span class="f">R<sub>θ</sub> = R<sub>20</sub>·(1 + α·ΔT)</span>, pro měď <span class="f">α ≈ 3,9·10<sup>−3</sup> K<sup>−1</sup></span>.</li>
+<li>Pevnost spoje: <span class="f">R<sub>m</sub> = 200 MPa</span>, <span class="f">F = R<sub>m</sub>·S</span> → pro S = 3,14 mm² vychází <span class="f">F ≈ 628 N</span>.</li>
+<li>Indukčnost vodiče/antény: <span class="f">L = (µ<sub>0</sub>·l/2π)·[ln(2b/r) − 3/4]</span>, pro l = 10 mm a r = 0,5 mm řádově <span class="f">0,1 µH</span>.</li>
+<li>Indukované napětí: <span class="f">u<sub>i</sub> = L·di/dt</span> → I = 0,5 A za Δt = 2 ns dá <span class="f">30 V</span> (proto se u defibrilátoru a stimulátoru řeší indukčnost přívodů).</li>
+<li>Jakost: <span class="f">Q<sub>e</sub> = (1/R)·√(L/C)</span>, mechanická <span class="f">Q<sub>m</sub> = (1/b)·√(m/K)</span>, rezonance <span class="f">f = 1/(2π√(LC))</span>, <span class="f">ω = 2πf</span>.</li>
+<li>Cívka: <span class="f">L = n²·µ<sub>0</sub>·S/l</span>, napětí <span class="f">u = 2πf·L·I</span>.</li>
+<li>Magnetika: Fe a Si plechy do <span class="f">B ≈ 1 T</span>, MnZn ferit do <span class="f">B &lt; 0,3 T</span>.</li>
+</ul>
+</div>
+
+<h2>6. RC obvody, tranzistor, vnitřní zapojení OZ</h2>
+<figure><a href="../sesit/03-rc-tranzistor-oz.jpg"><img src="../sesit/03-rc-tranzistor-oz.jpg" alt="Stránka sešitu s RC obvody a tranzistorem"></a>
+<figcaption>Body 6–9: RC filtr, piezo měnič, tranzistor, vnitřní struktura operačního zesilovače; vpravo cívky, jádra a transformátor.</figcaption></figure>
+<div class="prepis">
+<ul>
+<li><b>6) RC filtr:</b> <span class="f">f<sub>m</sub> = 1/(2πRC)</span>; <span class="nejiste">v sešitě zapsáno ve tvaru s π v jmenovateli, hodnota ~50 mHz</span>.</li>
+<li><b>7) Piezoměnič:</b> náboj <span class="f">Q = d·F</span>, napětí <span class="f">U = Q/C</span>; transcendentální rovnice diody <span class="f">U = R·I + 2U<sub>T</sub>·ln(1 + I/I<sub>0</sub>)</span>.</li>
+<li><b>8) Tranzistor:</b> <span class="f">I<sub>C</sub> = β·I<sub>B</sub></span>, vodivost C→E, nastavení pracovního bodu na <span class="f">U/2</span>, stabilizace emitorovým odporem.</li>
+<li><b>9) Operační zesilovač:</b> nakreslená vnitřní struktura — diferenční vstupní stupeň, proudové zrcadlo jako <b>stabilizátor proudu</b>, koncový dvojčinný stupeň mezi +U a −U.</li>
+<li>Vpravo: cívka <span class="f">B = µ<sub>0</sub>·N·I/l</span>, počet závitů <span class="f">N = l/d</span>, feritové jádro zvyšuje B faktorem µ<sub>r</sub>; transformátor <span class="f">U<sub>ef</sub> = 4,44·f·N·B·S<sub>Fe</sub></span>, průřez jádra <span class="f">S<sub>Fe</sub> ≈ √P</span>, proudová hustota ve vinutí ~2,5 A/mm².</li>
+</ul>
+</div>
+
+<h2>7. Defibrilátor, kardiostimulátor, bezpečnost</h2>
+<figure><a href="../sesit/04-defibrilator-kardiostimulator.jpg"><img src="../sesit/04-defibrilator-kardiostimulator.jpg" alt="Stránka sešitu s defibrilátorem"></a>
+<figcaption>Bloky defibrilátoru a kardiostimulátoru, rezonátor, oscilátor, norma IEC 601.</figcaption></figure>
+<div class="prepis">
+<ul>
+<li>Defibrilátor: nabíjení kondenzátoru vysokým napětím, energie <span class="f">E = ½·C·U²</span>; <span class="f">C = 2 µF</span>, výboj přes tlumivku (Lownova vlna).</li>
+<li>Rezonátor / oscilátor: <span class="f">f<sub>0</sub> = 1/(2π√(LC))</span>.</li>
+<li>Kardiostimulátor: blokové schéma se snímáním vlastní aktivity, generátorem impulzů a výstupním stupněm.</li>
+<li>Norma <span class="f">IEC 601-2-x</span> (dnes IEC 60601) — požadavky na bezpečnost a odolnost proti výboji.</li>
+<li><span class="nejiste">Číselné hodnoty u transformátoru (5 650 / 6 ≈ 940 závitů) jsou čitelné jen zčásti.</span></li>
+</ul>
+</div>
+
+<h2>8. Osnova předmětu</h2>
+<figure><a href="../sesit/02-osnova-predmetu.jpg"><img src="../sesit/02-osnova-predmetu.jpg" alt="Osnova předmětu NKLPT"></a>
+<figcaption>14 přednášek a 6 laboratorních cvičení — podle téhle osnovy jsou stavěné lekce.</figcaption></figure>
+<div class="prepis"><p><b>Přednášky:</b> elektrosoučásti · semikonduktivita · napájecí obvody · elektronické bloky · kardiotachometr · fotopletysmoskop · elektromanometr · fetální dopler · respirotachometr · biotermometr · detektor mikrospánku · externí kardiostimulátor · transthorakální defibrilátor · pacientská signalizace.<br>
+<b>Cvičení:</b> výpočty se základní symbolikou · dimenzionální analýza · experimentaria · detektor pomočení · přivolání sestry píšťalkou · fotopletysmoskop.</p>
+<p>Z téhle osnovy jsou zatím pokryté bloky, které stojí na OZ: elektronické bloky, kardiotachometr, fotopletysmoskop, elektromanometr, biotermometr. Ostatní doplníme, až je budeš potřebovat.</p></div>
+
+<p class="side">Když něco v přepisu nesedí s tím, co máš v sešitě, napiš mi to — opravím to tady i v taháku.</p>
+</main>
+</body>
+</html>

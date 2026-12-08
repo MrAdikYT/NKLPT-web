@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slovník pojmů: OZ a zdravotnická elektronika</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>dl{margin:0}dt{font-weight:650;margin-top:14px;color:var(--accent)}dd{margin:2px 0 0;padding-left:0}</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">Menu</a> · <a href="vzorce-oz.html">Tahák</a> · <a href="sesit.html">Sešit</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · slovník</div>
+<h1>Slovník pojmů</h1>
+<p class="lede">Názvosloví, které se drží ve všech lekcích. Když se v textu objeví pojem, znamená přesně tohle.</p>
+</header>
+<dl>
+<dt>A<sub>OL</sub> — zesílení naprázdno (open loop)</dt><dd>Zesílení OZ bez zpětné vazby, 10<sup>5</sup>–10<sup>6</sup>. V zapojení se nepoužívá přímo, jen zaručuje platnost zlatých pravidel.</dd>
+<dt>Virtuální zkrat / virtuální zem</dt><dd>Zpětná vazba drží oba vstupy na stejném napětí. Když je + na zemi, je i − na 0 V, aniž by tam vedl drát.</dd>
+<dt>Záporná zpětná vazba</dt><dd>Část výstupu se vrací na <b>invertující</b> vstup. Stabilizuje zesílení, rozšiřuje pásmo, snižuje zkreslení.</dd>
+<dt>Kladná zpětná vazba</dt><dd>Vrací se na <b>neinvertující</b> vstup. Vzniká hystereze (Schmitt) nebo kmitání (oscilátor).</dd>
+<dt>Saturace</dt><dd>Výstup dojel na mez napájení (±U<sub>sat</sub>), zlatá pravidla přestávají platit.</dd>
+<dt>Offset (U<sub>io</sub>)</dt><dd>Nenulový rozdíl vstupů reálného OZ, jednotky µV až mV. V integrátoru se postupně nasčítá.</dd>
+<dt>GBW — součin zesílení a šířky pásma</dt><dd>A·f = konst. Omezuje, jaké zesílení si můžeš dovolit v jednom stupni.</dd>
+<dt>SR — rychlost přeběhu (slew rate)</dt><dd>Maximální du<sub>out</sub>/dt ve V/µs. Omezuje strmé hrany, ne malé signály.</dd>
+<dt>Diferenční (rozdílový) signál</dt><dd>Rozdíl napětí mezi vstupy — to, co chceš měřit (EKG).</dd>
+<dt>Souhlasný (common-mode) signál</dt><dd>Napětí společné oběma vstupům — rušení 50 Hz, potenciál těla. Má se potlačit.</dd>
+<dt>CMRR</dt><dd>Poměr diferenčního a souhlasného zesílení, v dB. Čím vyšší, tím líp se brum odečte.</dd>
+<dt>Přístrojový zesilovač (in-amp)</dt><dd>Tři OZ: dva vstupní sledovače se zesílením a výstupní rozdílový stupeň. Zesílení jedním odporem R<sub>G</sub>.</dd>
+<dt>DRL — obvod pravé nohy</dt><dd>Driven Right Leg. Souhlasné napětí se v protifázi vrací do pacienta a tím se zmenší.</dd>
+<dt>Guarding — buzené stínění</dt><dd>Stínění kabelu se budí souhlasným napětím, takže se kapacita kabelu signálu „nevidí".</dd>
+<dt>Půlčlánkové napětí elektrody</dt><dd>Stejnosměrné napětí rozhraní kov–elektrolyt, až stovky mV. Odstraní se horní propustí.</dd>
+<dt>Izolinie</dt><dd>Nulová (klidová) úroveň křivky EKG. Kolísá s dýcháním a pohybem elektrod.</dd>
+<dt>Artefakt</dt><dd>Rušivý signál nepocházející ze srdce: svalový (EMG), pohybový, síťový.</dd>
+<dt>Transimpedanční zesilovač</dt><dd>Převodník proud → napětí, u<sub>out</sub> = −I·R<sub>f</sub>. Pro fotodiodu v pletysmografu.</dd>
+<dt>Schmittův klopný obvod</dt><dd>Komparátor s hysterezí: dva prahy, mezi nimi se nepřeklápí.</dd>
+<dt>Anti-aliasing</dt><dd>Dolní propust před A/D, která odřízne složky nad polovinou vzorkovací frekvence.</dd>
+<dt>Typ CF</dt><dd>Nejpřísnější třída pacientské části podle IEC 60601: smí se připojit i přímo k srdci, svodové proudy v µA.</dd>
+<dt>Jakost Q</dt><dd>f<sub>0</sub>/B. U filtru říká, jak úzká je propust či zádrž (notch 50 Hz).</dd>
+</dl>
+<p class="side">Chybí ti tu pojem z přednášky? Napiš mi ho, doplním včetně vysvětlení.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trénink: všechny výpočty dohromady</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0007-komparator-kardiotachometr.html">← předchozí</a> · <a href="../index.html">Menu</a> · <a href="../reference/vzorce-oz.html">Tahák</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · trénink · promíchané příklady</div>
+<h1>Trénink: všechny výpočty dohromady</h1>
+<p class="lede">Nekonečná zásoba příkladů ze všech lekcí v náhodném pořadí. Nevíš dopředu, které zapojení přijde — přesně jako u písemky.</p>
+</header>
+<p class="win"><b>Proč promíchaně:</b> když řešíš deset invertujících za sebou, trénuješ jen dosazení do vzorce. Když se typy střídají, musíš nejdřív <b>poznat zapojení</b>, a to je ta dovednost, kterou po tobě chtějí.</p>
+
+<div class="box rule"><b>Jak to používat.</b> Nejdřív si vzorec zkus vybavit z hlavy, teprve pak koukni do <a href="../reference/vzorce-oz.html">taháku</a>. Vybavení z paměti (i neúspěšné) buduje trvalou paměť mnohem líp než čtení.</div>
+
+<h2>Promíchané příklady</h2>
+<div id="d1"></div>
+
+<h2>Jen zesílení (invertující, neinvertující, návrh)</h2>
+<div id="d2"></div>
+
+<h2>Jen zdravotnická část (in-amp, CMRR, řetězec, tep)</h2>
+<div id="d3"></div>
+
+<footer class="lesson">
+<p><b>Další:</b> <a href="0009-cvicny-test.html">Cvičný test z teorie</a> · <b>Tahák:</b> <a href="../reference/vzorce-oz.html">všechna zapojení</a></p>
+<p class="side">Když ti nějaký typ příkladu opakovaně nejde, napiš mi ho — udělám na něj zvláštní lekci.</p>
+</footer>
+</main>
+<script src="../assets/drill.js?v=1"></script>
+<script src="../assets/oz.js?v=1"></script>
+<script>
+Drill.mount("d1",OZ.mix());
+Drill.mount("d2",OZ.mix([OZ.invert,OZ.neinvert,OZ.navrh,OZ.decibel]));
+Drill.mount("d3",OZ.mix([OZ.inamp,OZ.cmrr,OZ.retezec,OZ.tep]));
+</script>
+</body>
+</html>

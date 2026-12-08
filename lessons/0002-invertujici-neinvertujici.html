@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invertující, neinvertující a sledovač</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0001-idealni-oz.html">← předchozí</a> · <a href="../index.html">Menu</a> · <a href="../reference/vzorce-oz.html">Tahák</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · lekce 2 · základní zapojení</div>
+<h1>Invertující, neinvertující a sledovač</h1>
+<p class="lede">Asi 10 minut. Tři zapojení, která tvoří devadesát procent všech příkladů na výpočet zesílení. Na konci si je nacvičíš na náhodných číslech.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> ze zadaných odporů spočítat zesílení i výstupní napětí a naopak navrhnout odpor na požadované zesílení.</p>
+
+<h2>1. Invertující zesilovač</h2>
+<div class="schema" data-schema="invert"></div>
+<div class="formula">A = −R<sub>2</sub>/R<sub>1</sub> &nbsp;·&nbsp; u<sub>out</sub> = −(R<sub>2</sub>/R<sub>1</sub>)·u<sub>in</sub> &nbsp;·&nbsp; R<sub>in</sub> = R<sub>1</sub></div>
+<ul>
+<li>Fáze se otáčí o 180°, znaménko minus je součást odpovědi — nezapomínej ho psát.</li>
+<li>Zesílení může být i <b>menší než 1</b> (dělič se zesilovačem), to neinvertující zapojení neumí.</li>
+<li>Vstupní odpor je jen R<sub>1</sub>, takže zdroj zatěžuješ. Pro elektrody nevhodné.</li>
+</ul>
+
+<h2>2. Neinvertující zesilovač</h2>
+<div class="schema" data-schema="neinvert"></div>
+<div class="formula">A = 1 + R<sub>2</sub>/R<sub>1</sub> &nbsp;·&nbsp; u<sub>out</sub> = (1 + R<sub>2</sub>/R<sub>1</sub>)·u<sub>in</sub> &nbsp;·&nbsp; R<sub>in</sub> → ∞</div>
+<p>Odvození: dělič R<sub>1</sub>, R<sub>2</sub> vrací na invertující vstup napětí <span class="f">u<sub>out</sub>·R<sub>1</sub>/(R<sub>1</sub>+R<sub>2</sub>)</span>. Podle pravidla 1 se to musí rovnat u<sub>in</sub>, odtud vzorec.</p>
+<div class="box trap"><b>Pozor na tu jedničku.</b> Nejčastější chyba u písemky: napsat A = R<sub>2</sub>/R<sub>1</sub>. Při R<sub>2</sub>/R<sub>1</sub> = 9 je zesílení <b>10</b>, ne 9.</div>
+
+<h2>3. Napěťový sledovač</h2>
+<div class="schema" data-schema="sledovac"></div>
+<p>Krajní případ neinvertujícího zapojení pro R<sub>2</sub> = 0 a R<sub>1</sub> → ∞: <span class="f">A = 1</span>. Nezesiluje, ale <b>odděluje</b>: vstup má obrovský odpor, výstup skoro nulový. Vždycky, když nesmíš zatížit zdroj (elektroda, senzor, dělič), dáš před obvod sledovač.</p>
+
+<h2>4. Porovnání</h2>
+<table>
+<tr><th></th><th>Invertující</th><th>Neinvertující</th><th>Sledovač</th></tr>
+<tr><td>vzorec</td><td class="fb">−R<sub>2</sub>/R<sub>1</sub></td><td class="fb">1 + R<sub>2</sub>/R<sub>1</sub></td><td class="fb">1</td></tr>
+<tr><td>rozsah A</td><td>jakýkoli, se znaménkem</td><td>vždy ≥ 1</td><td>přesně 1</td></tr>
+<tr><td>vstupní odpor</td><td class="fb">R<sub>1</sub></td><td>velmi vysoký</td><td>velmi vysoký</td></tr>
+<tr><td>typické použití</td><td>sumace, převod I→U, posun úrovně</td><td>zesílení ze senzoru</td><td>oddělení stupňů</td></tr>
+</table>
+
+<h2>5. Vzorový příklad ze cvičení</h2>
+<div class="box"><b>Zadání.</b> R<sub>1</sub> = 1 kΩ, R<sub>2</sub> = 1 MΩ, invertující zapojení, u<sub>in</sub> = 1 mV.<br>
+<b>Řešení.</b> A = −R<sub>2</sub>/R<sub>1</sub> = −1 000 000/1 000 = <b>−1000</b>. u<sub>out</sub> = −1000 · 1 mV = <b>−1 V</b>.<br>
+<span class="side">Přesně tenhle poměr 1000 : 1 máš v sešitě. Odpovídá zesílení jednoho EKG kanálu: z milivoltu uděláš volt.</span></div>
+
+<h2>Procvič: počítání zesílení</h2>
+<p>Hodnoty se pokaždé mění. Piš čísla, desetinná čárka i tečka fungují. Enter = zkontrolovat.</p>
+<div id="d1"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> Texas Instruments, <a href="https://www.ti.com/lit/pdf/sboa092">Handbook of Operational Amplifier Applications (SBOA092)</a> — základní zapojení i s odvozením.</p>
+<p><b>Další:</b> <a href="0003-soucet-rozdil.html">Sumační a rozdílový zesilovač</a> · <b>Tahák:</b> <a href="../reference/vzorce-oz.html">vzorce</a></p>
+<p class="side">Nevíš, proč ti vyšlo něco jiného? Zeptej se mě — projdu s tebou postup krok za krokem.</p>
+</footer>
+</main>
+<script src="../assets/schemas.js?v=1"></script>
+<script src="../assets/drill.js?v=1"></script>
+<script src="../assets/oz.js?v=1"></script>
+<script>Drill.mount("d1",OZ.mix([OZ.invert,OZ.neinvert,OZ.navrh]));</script>
+</body>
+</html>

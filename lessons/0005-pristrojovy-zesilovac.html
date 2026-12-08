@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Přístrojový zesilovač a CMRR</title>
+<link rel="stylesheet" href="../assets/course.css?v=1">
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="0004-integrator-filtry.html">← předchozí</a> · <a href="../index.html">Menu</a> · <a href="../reference/vzorce-oz.html">Tahák</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · lekce 5 · srdce měřicího řetězce</div>
+<h1>Přístrojový zesilovač a CMRR</h1>
+<p class="lede">Asi 12 minut. Tři OZ, jeden odpor na nastavení zesílení a jedno číslo, které rozhoduje o tom, jestli na monitoru uvidíš EKG nebo síťový brum.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> spočítat zesílení přístrojového zesilovače z R<sub>G</sub>, převést CMRR z dB na poměr a vyčíslit, jak velkou chybu udělá souhlasné rušení.</p>
+
+<h2>1. Zapojení</h2>
+<div class="schema" data-schema="inamp"></div>
+<div class="formula">u<sub>out</sub> = (1 + 2R/R<sub>G</sub>) · (R<sub>4</sub>/R<sub>3</sub>) · (u<sub>2</sub> − u<sub>1</sub>)</div>
+<p>Dva stupně:</p>
+<ol>
+<li><b>Vstupní.</b> Dva neinvertující zesilovače spojené přes R<sub>G</sub>. Zesílí <b>rozdíl</b> (1 + 2R/R<sub>G</sub>)×, ale souhlasnou složku pustí dál jen 1×. Vstupy jdou rovnou do OZ, takže vstupní odpor je obrovský — elektroda se nezatíží.</li>
+<li><b>Výstupní.</b> Obyčejný <a href="0003-soucet-rozdil.html">rozdílový zesilovač</a> se zesílením R<sub>4</sub>/R<sub>3</sub>, který souhlasnou složku odečte.</li>
+</ol>
+<div class="box rule"><b>Proč jediný odpor.</b> Zesílení se mění jen R<sub>G</sub>, zbylé odpory zůstávají spárované. Kdybys zesílení ladil v rozdílovém stupni, rozhodil bys poměry — a s nimi CMRR.</div>
+
+<h2>2. CMRR</h2>
+<div class="formula">CMRR = A<sub>d</sub> / A<sub>cm</sub> &nbsp;·&nbsp; CMRR[dB] = 20·log<sub>10</sub>(CMRR) &nbsp;·&nbsp; u<sub>chyba</sub> = u<sub>cm</sub> · A<sub>d</sub> / CMRR</div>
+<table class="mini">
+<tr><th>dB</th><th>poměr</th></tr>
+<tr><td>60 dB</td><td>1 000</td></tr>
+<tr><td>80 dB</td><td>10 000</td></tr>
+<tr><td>100 dB</td><td>100 000</td></tr>
+<tr><td>120 dB</td><td>1 000 000</td></tr>
+</table>
+<div class="box"><b>Příklad ze sešitu.</b> CMRR = 100 dB = 10<sup>5</sup>, A<sub>d</sub> = 1000, souhlasné rušení u<sub>cm</sub> = 0,5 V.<br>
+A<sub>cm</sub> = A<sub>d</sub>/CMRR = 1000/10<sup>5</sup> = 0,01.<br>
+u<sub>chyba</sub> = u<sub>cm</sub>·A<sub>cm</sub> = 0,5 · 0,01 = <b>5·10<sup>−3</sup> V = 5 mV</b> na výstupu.<br>
+<span class="side">Přepočteno na vstup je to 5 mV/1000 = 5 µV — proti signálu 1 mV je to chyba 0,5 %. S CMRR 80 dB by to bylo 5 %, a to už je na křivce vidět.</span></div>
+
+<h2>3. Co CMRR v praxi kazí</h2>
+<ul>
+<li><b>Nesymetrie impedancí elektrod.</b> Když má jedna elektroda 10 kΩ a druhá 50 kΩ, souhlasné napětí se na nich dělí různě a vznikne <b>skutečný rozdíl</b>, který už zesilovač neodliší od EKG. Proto gel a příprava kůže.</li>
+<li><b>Tolerance odporů</b> v rozdílovém stupni (proto integrovaný in-amp).</li>
+<li><b>Kapacity kabelu</b> proti okolí — řeší se buzeným stíněním (guard) a <b>obvodem pravé nohy (DRL)</b>.</li>
+</ul>
+<div class="schema" data-schema="drl"></div>
+<p>DRL: ze středu děliče se odebere souhlasné napětí, invertuje se a přes ochranný odpor (řádově MΩ, aby byl proud bezpečný) se vrací do pacienta. Tím se souhlasné napětí aktivně stlačí a efektivní CMRR vzroste o desítky dB.</p>
+
+<h2>4. Kde všude se in-amp používá</h2>
+<table>
+<tr><th>Přístroj</th><th>Co snímá</th><th>Typické zesílení</th></tr>
+<tr><td>EKG, pacientský monitor</td><td>rozdíl svodů, 0,5–5 mV</td><td>500–1000×</td></tr>
+<tr><td>elektromanometr (tlak krve)</td><td>tenzometrický můstek, mV/V</td><td>100–1000×</td></tr>
+<tr><td>respirotachometr</td><td>rozdíl tlaků na cloně</td><td>100×</td></tr>
+<tr><td>biotermometr s Pt100</td><td>rozvážení můstku</td><td>100–500×</td></tr>
+</table>
+<p>Pro tenzometrický můstek platí <span class="f">u<sub>v</sub> = u<sub>n</sub>·(R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) − R<sub>4</sub>/(R<sub>3</sub>+R<sub>4</sub>))</span> — vyvážený můstek dá nulu, rozvážení dá malé diferenční napětí, přesně to, co in-amp chce.</p>
+
+<h2>Procvič</h2>
+<div id="d1"></div>
+<h2>Teoretické otázky</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> Analog Devices, <a href="https://www.analog.com/en/resources/technical-articles/introduction-to-electrocardiographs.html">Introduction to Electrocardiographs</a> a datový list <a href="https://www.analog.com/en/products/ad620.html">AD620</a> (vzorec zesílení i doporučené zapojení s DRL).</p>
+<p><b>Další:</b> <a href="0006-ekg-retezec.html">Celý řetězec EKG od elektrody k převodníku</a></p>
+<p class="side">Chceš odvodit vzorec (1 + 2R/R_G) krok za krokem? Řekni a projdeme to spolu.</p>
+</footer>
+</main>
+<script src="../assets/schemas.js?v=1"></script>
+<script src="../assets/drill.js?v=1"></script>
+<script src="../assets/oz.js?v=1"></script>
+<script src="../assets/quiz.js?v=1"></script>
+<script src="../assets/otazky.js?v=1"></script>
+<script>Drill.mount("d1",OZ.mix([OZ.inamp,OZ.cmrr]));Quiz.mount("q",OTAZKY.inamp);</script>
+</body>
+</html>

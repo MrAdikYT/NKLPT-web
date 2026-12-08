@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahák: všechna zapojení OZ a vzorce</title>
+<meta name="description" content="Přehled zapojení operačních zesilovačů se vzorci pro výstupní napětí a zesílení.">
+<link rel="stylesheet" href="../assets/course.css?v=1">
+<style>
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);box-shadow:var(--shadow);break-inside:avoid}
+.card h3{margin:.2em 0 .4em;font-size:1rem;color:var(--accent)}
+.card .schema{margin:4px 0;border:0;box-shadow:none;padding:0;background:transparent}
+.card .formula{margin:6px 0}
+.card p{margin:4px 0;font-size:.9rem;color:var(--muted)}
+@media print{body{font-size:10pt}.grid2{grid-template-columns:1fr 1fr}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zpět na rozcestník"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Domů</a><a class="home-btn" href="../index.html" aria-label="Zpět na menu předmětu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">Menu</a> · <a href="slovnik.html">Slovník pojmů</a> · <a href="sesit.html">Sešit</a></nav>
+<header class="lesson">
+<div class="kicker">NKLPT · tahák</div>
+<h1>Všechna zapojení OZ a vzorce</h1>
+<p class="lede">Jedna stránka na vytištění. Vzorce platí pro ideální OZ se zápornou zpětnou vazbou.</p>
+</header>
+
+<div class="box rule"><b>Dvě pravidla, ze kterých plyne všechno ostatní</b><br>
+1. <span class="f">u<sub>+</sub> = u<sub>−</sub></span> (virtuální zkrat) &nbsp;·&nbsp; 2. <span class="f">i<sub>+</sub> = i<sub>−</sub> = 0</span> (do vstupů neteče proud)</div>
+
+<h2>Lineární zapojení</h2>
+<div class="grid2">
+<div class="card"><h3>Invertující</h3><div class="schema" data-schema="invert"></div>
+<div class="formula">u<sub>out</sub> = −(R<sub>2</sub>/R<sub>1</sub>)·u<sub>in</sub></div><p>R<sub>in</sub> = R<sub>1</sub>. |A| může být i &lt; 1. Otáčí fázi.</p></div>
+
+<div class="card"><h3>Neinvertující</h3><div class="schema" data-schema="neinvert"></div>
+<div class="formula">u<sub>out</sub> = (1 + R<sub>2</sub>/R<sub>1</sub>)·u<sub>in</sub></div><p>R<sub>in</sub> → ∞. A ≥ 1 vždy.</p></div>
+
+<div class="card"><h3>Sledovač</h3><div class="schema" data-schema="sledovac"></div>
+<div class="formula">u<sub>out</sub> = u<sub>in</sub>, A = 1</div><p>Oddělovač, nezatíží zdroj.</p></div>
+
+<div class="card"><h3>Sumační</h3><div class="schema" data-schema="sumacni"></div>
+<div class="formula">u<sub>out</sub> = −R<sub>f</sub>·(u<sub>1</sub>/R<sub>1</sub> + u<sub>2</sub>/R<sub>2</sub>)</div><p>Vážený součet, vstupy se neovlivní.</p></div>
+
+<div class="card"><h3>Rozdílový</h3><div class="schema" data-schema="rozdilovy"></div>
+<div class="formula">u<sub>out</sub> = (R<sub>2</sub>/R<sub>1</sub>)(u<sub>2</sub> − u<sub>1</sub>)</div><p>Platí jen při R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub>.</p></div>
+
+<div class="card"><h3>Přístrojový (3 OZ)</h3><div class="schema" data-schema="inamp"></div>
+<div class="formula">u<sub>out</sub> = (1 + 2R/R<sub>G</sub>)(R<sub>4</sub>/R<sub>3</sub>)(u<sub>2</sub> − u<sub>1</sub>)</div><p>Zesílení jedním odporem, vysoký CMRR, R<sub>in</sub> → ∞.</p></div>
+
+<div class="card"><h3>Integrátor</h3><div class="schema" data-schema="integrator"></div>
+<div class="formula">u<sub>out</sub> = −(1/RC)∫u<sub>in</sub> dt</div><p>Konstanta → rampa. Nutný paralelní odpor k C.</p></div>
+
+<div class="card"><h3>Derivátor</h3><div class="schema" data-schema="derivator"></div>
+<div class="formula">u<sub>out</sub> = −RC·du<sub>in</sub>/dt</div><p>Zvýrazní hrany, zesiluje šum.</p></div>
+
+<div class="card"><h3>Aktivní dolní propust</h3><div class="schema" data-schema="dolnipropust"></div>
+<div class="formula">A<sub>0</sub> = −R<sub>2</sub>/R<sub>1</sub>, f<sub>m</sub> = 1/(2πR<sub>2</sub>C)</div><p>−3 dB na f<sub>m</sub>, pak −20 dB/dek.</p></div>
+
+<div class="card"><h3>Transimpedanční (I → U)</h3>
+<div class="formula">u<sub>out</sub> = −I<sub>D</sub>·R<sub>f</sub></div>
+<p>Fotodioda do virtuální země. R<sub>f</sub> 100 kΩ–10 MΩ, paralelně pár pF. Fotopletysmoskop, pulzní oxymetr.</p></div>
+
+<div class="card"><h3>Komparátor s hysterezí</h3><div class="schema" data-schema="komparator"></div>
+<div class="formula">U<sub>p</sub> = ±U<sub>sat</sub>·R<sub>1</sub>/(R<sub>1</sub>+R<sub>2</sub>)</div><p>Kladná zpětná vazba. Hystereze = 2U<sub>p</sub>.</p></div>
+
+<div class="card"><h3>Obvod pravé nohy (DRL)</h3><div class="schema" data-schema="drl"></div>
+<div class="formula">u<sub>DRL</sub> = −(R<sub>f</sub>/R<sub>a</sub>)·u<sub>cm</sub></div><p>Souhlasné napětí zpět do pacienta přes ochranný odpor.</p></div>
+</div>
+
+<h2>Frekvence, zesílení, decibely</h2>
+<table class="vzz">
+<tr><td>1</td><td>A [dB] = 20·log<sub>10</sub>(A)</td><td>napěťové zesílení; u výkonu 10·log</td></tr>
+<tr><td>2</td><td>A = 10<sup>A[dB]/20</sup></td><td>zpětný převod; 60 dB = 1000×</td></tr>
+<tr><td>3</td><td>A<sub>celk</sub> = A<sub>1</sub>·A<sub>2</sub>·A<sub>3</sub></td><td>kaskáda; v dB se sčítá</td></tr>
+<tr><td>4</td><td>f<sub>m</sub> = 1/(2πRC)</td><td>mezní frekvence RC členu (−3 dB)</td></tr>
+<tr><td>5</td><td>X<sub>C</sub> = 1/(2πfC), X<sub>L</sub> = 2πfL</td><td>reaktance</td></tr>
+<tr><td>6</td><td>f<sub>0</sub> = 1/(2π√(LC))</td><td>rezonance LC</td></tr>
+<tr><td>7</td><td>Q = f<sub>0</sub>/B</td><td>jakost; B = šířka pásma</td></tr>
+<tr><td>8</td><td>Q<sub>e</sub> = (1/R)·√(L/C)</td><td>elektrická jakost</td></tr>
+<tr><td>9</td><td>A·f = GBW</td><td>čím větší zesílení, tím užší pásmo</td></tr>
+<tr><td>10</td><td>SR = du<sub>out</sub>/dt</td><td>rychlost přeběhu [V/µs]</td></tr>
+<tr class="sum"><td>11</td><td>CMRR = A<sub>d</sub>/A<sub>cm</sub></td><td>potlačení souhlasného signálu</td></tr>
+<tr class="sum"><td>12</td><td>u<sub>chyba</sub> = u<sub>cm</sub>·A<sub>d</sub>/CMRR</td><td>chyba na výstupu od souhlasného rušení</td></tr>
+</table>
+
+<h2>Senzory a zdravotnická část</h2>
+<table class="vzz">
+<tr><td>13</td><td>u<sub>v</sub> = u<sub>n</sub>·(R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) − R<sub>4</sub>/(R<sub>3</sub>+R<sub>4</sub>))</td><td>Wheatstoneův můstek (tenzometr, Pt100)</td></tr>
+<tr><td>14</td><td>R<sub>x</sub> = R<sub>0</sub>(1 + A·T + B·T²)</td><td>Pt100: A = 3,9083·10<sup>−3</sup>, B = −5,775·10<sup>−7</sup></td></tr>
+<tr><td>15</td><td>R<sub>θ</sub> = R<sub>20</sub>(1 + α·ΔT)</td><td>lineární teplotní závislost odporu</td></tr>
+<tr><td>16</td><td>U<sub>T</sub> = kT/q ≈ 25 mV</td><td>teplotní napětí PN přechodu (300 K)</td></tr>
+<tr><td>17</td><td>BPM = 60/T, f = BPM/60</td><td>tepová frekvence; 60/min = 1 Hz</td></tr>
+<tr><td>18</td><td>EKG: 0,5–5 mV, 0,05–150 Hz</td><td>monitorovací režim 0,5–40 Hz</td></tr>
+<tr><td>19</td><td>E = ½·C·U²</td><td>energie defibrilačního výboje</td></tr>
+<tr><td>20</td><td>U<sub>ef</sub> = 4,44·f·N·B·S<sub>Fe</sub></td><td>transformátor (napájecí zdroje přístroje)</td></tr>
+</table>
+
+<p class="side">Podrobnosti ke každému řádku najdeš v lekcích: <a href="../lessons/0001-idealni-oz.html">1</a> ·
+<a href="../lessons/0002-invertujici-neinvertujici.html">2</a> ·
+<a href="../lessons/0003-soucet-rozdil.html">3</a> ·
+<a href="../lessons/0004-integrator-filtry.html">4</a> ·
+<a href="../lessons/0005-pristrojovy-zesilovac.html">5</a> ·
+<a href="../lessons/0006-ekg-retezec.html">6</a> ·
+<a href="../lessons/0007-komparator-kardiotachometr.html">7</a></p>
+</main>
+<script src="../assets/schemas.js?v=1"></script>
+</body>
+</html>
